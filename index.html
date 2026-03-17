@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My English Journey</title>
+  <style>
+    body 
+    {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(270deg, #ffcccb, #ff80ff, #66c7c7, #ffff99, #ffb347);
+    background-size: 1000% 1000%;
+    animation: gradientAnimation 15s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #fff;
+    overflow: hidden;
+    }
+
+    @keyframes gradientAnimation {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+    }
+    .container {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+      width: 80%;
+      max-width: 650px;
+      text-align: center;
+      animation: fadeIn 1s ease-out;
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    h1 {
+      color: #d4af37;
+      font-size: 2em;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+    .question {
+      font-size: 1.2em;
+      margin: 20px 0;
+      color: #fff;
+    }
+    .options button {
+      background: linear-gradient(45deg, #ffb6c1, #ff69b4, #d4af37);
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      color: #fff;
+      font-size: 1.1em;
+      margin: 15px 0;
+      cursor: pointer;
+      width: 100%;
+      transition: transform 0.3s, background 0.3s;
+    }
+    .options button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(45deg, #ff69b4, #d4af37);
+    }
+    .options button:active {
+      transform: scale(1);
+    }
+    #resultat h3 {
+    color: #28a745; /* Vert clair pour la félicitation */
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    }
+    #resultat p {
+    color: #ff69b4; /* Rose pour le score */
+    font-size: 1.3em;
+    font-weight: bold;
+     }
+
+    .correct {
+      background: #28a745 !important;
+    }
+    .wrong {
+      background: #dc3545 !important;
+    }
+    .feedback {
+      font-size: 1.2em;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 id="main-title">My English Journey</h1>
+    <h3 id="section-title">Quiz Section</h3>
+    <div class="question" id="question"></div>
+    <div class="options">
+      <button onclick="repondre(0)" id="option1"></button>
+      <button onclick="repondre(1)" id="option2"></button>
+      <button onclick="repondre(2)" id="option3"></button>
+      <button onclick="repondre(3)" id="option4"></button>
+    </div>
+    <div id="resultat"></div>
+    <div id="feedback" class="feedback"></div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "What is the traditional dish of England?",
+        options: ["Pizza","Fish and Chips", "Sushi", "Pasta"],
+        correct: 1
+      },
+      {
+        question: "What color is the sky on a clear day?",
+        options: ["Green", "Yellow", "Blue", "Red"],
+        correct: 2
+      },
+      {
+        question: "Choose the correct article: ___ apple",
+        options: ["an", "a", "the", "none"],
+        correct: 0
+      },
+      {
+        question: "I ___ a student.",
+        options: ["is", "are", "am", "be"],
+        correct: 2
+      },
+      {
+        question: "Paul has a cat. It is black. What pet does Paul have?",
+        options: ["A dog", "A rabbit", "A cat", "A bird"],
+        correct: 2
+      },
+      {
+        question: "Which word is a fruit?",
+        options: ["Car", "Chair", "Apple", "Pencil"],
+        correct: 2
+      },
+      {
+        question: "Which country is famous for the Great Wall?",
+        options: ["China", "Japan", "India", "Mexico"],
+        correct: 0
+      },
+      {
+        question: "Choose the correct sentence:",
+        options: ["He don't like it", "He isn't like it", "He not like it", "He doesn't like it"],
+        correct: 3
+      },
+      {
+        question:  "What is the most popular sport in the USA?",
+        options: ["Football", "Tennis", "Basketball", "Cricket"],
+        correct: 2
+      },
+      {
+        question: "She ___ to school every day.",
+        options: ["go", "goes", "going", "gone"],
+        correct: 1
+      },
+      {
+        question: "Anna drinks tea every morning. What does Anna drink?",
+        options: ["Water", "Juice", "Coffee", "Tea"],
+        correct: 3
+      },
+      {
+        question: "Find the synonym of 'angry':",
+        options: ["happy", "furious", "tired", "hungry"],
+        correct: 1
+      },
+      {
+        question: "Identify the correct form: 'She has lived here ___ 2010.'",
+        options: ["since", "for", "at", "from"],
+        correct: 0
+      },
+      {
+        question: "If I ___ more time, I would travel the world.",
+        options: ["have", "had", "has", "having"],
+        correct: 1
+      },
+      {
+        question: "Tom studied hard and passed the test. What helped him succeed?",
+        options: ["He was lucky", "He cheated", "He studied hard", "He skipped the test"],
+        correct: 2
+      },
+      {
+        question: "Choose the best word to complete: 'The company's ___ has improved this year.'",
+        options: ["performance", "perfume", "permission", "personality"],
+        correct: 0
+      },
+      {
+        question: "Choose the correct structure: 'No sooner ___ the bus arrived than it started to rain.'",
+        options: ["had", "have", "did", "was"],
+        correct: 0
+      },
+      {
+        question: "They ___ in London for over a decade before moving.",
+        options: ["live", "lived", "had lived", "were living"],
+        correct: 2
+      },
+      {
+        question: "Despite the forecast, the event wasn't cancelled. What does this mean?",
+        options: ["The event was cancelled", "There was no forecast", "The forecast was wrong", "The event happened"],
+        correct: 3
+      }
+    ];
+    let current = 0;
+    let score = 0;
+    function afficherQuestion() {
+      document.getElementById("feedback").innerText = "";
+      const q = quizData[current];
+      document.getElementById("section-title");
+      document.getElementById("question").innerText = q.question;
+      for (let i = 0; i < 4; i++) {
+        let btn = document.getElementById("option" + (i + 1));
+        btn.innerText = q.options[i];
+        btn.className = "";
+        btn.disabled = false;
+      }
+    }
+    function repondre(index) {
+      const q = quizData[current];
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById("option" + (i + 1));
+        btn.disabled = true;
+        if (i === q.correct) {
+          btn.classList.add("correct");
+        } else if (i === index) {
+          btn.classList.add("wrong");
+        }
+      }
+      if (index === q.correct) {
+        score++;
+        document.getElementById("feedback").innerText = "✅ Correct!";
+      } else {
+        document.getElementById("feedback").innerText = "❌ Wrong! Correct answer: " + q.options[q.correct];
+      }
+   setTimeout(() => {
+    current++;
+    if (current < quizData.length) {
+        afficherQuestion();
+    } else {
+        // Masquer le titre, l'image, la question et les options
+        document.getElementById("main-title").style.display = "none";
+        document.getElementById("section-title").style.display = "none";
+        document.getElementById("question").style.display = "none";
+        document.querySelector(".options").style.display = "none";
+
+        // Afficher uniquement la partie résultat avec les éléments spécifiés
+        document.getElementById("resultat").innerHTML = `
+            <h1>CONGRATULATIONS🎉</h1>
+            <h2 style="color: yellow;">You finished the quiz!</h2>
+            <h3 style="color: green;">Great job!</h3>
+            <p>Your final score is: ${score} / ${quizData.length}</p>
+        `;
+    }
+    }, 2000);
+    }
+    window.onload = afficherQuestion;
+  </script>
+</body>
+</html>
